@@ -158,7 +158,8 @@ export const locale: typeof _locale = {
         popup_panel: '사전 패널',
         popup_fav: '단어장에 추가',
         popup_options: 'Saladict 설정 열기',
-        popup_standalone: 'Saladict 독립 패널 열기'
+        popup_standalone: 'Saladict 독립 패널 열기',
+        popup_sidebar: '브라우저 사이드바에서 열기'
       },
       openQsStandalone: '독립 패널 설정',
       pdfStandalone: {

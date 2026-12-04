@@ -162,7 +162,8 @@ export const locale: typeof _locale = {
         popup_panel: 'Dict Panel',
         popup_fav: 'Add to Notebook',
         popup_options: 'Open Saladict Options',
-        popup_standalone: 'Open Saladict Standalone Panel'
+        popup_standalone: 'Open Saladict Standalone Panel',
+        popup_sidebar: 'ब्राउजरको साइडबारमा खोल्नुहोस्'
       },
       openQsStandalone: 'Standalone Panel Options',
       pdfStandalone: {
