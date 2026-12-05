@@ -59,6 +59,17 @@ export async function saveWord(area: DBArea, word: Word): Promise<void> {
   await message.send({ type: 'SAVE_WORD', payload: { area, word } })
 }
 
+export function importWords(
+  area: DBArea,
+  words: Word[],
+  mode: 'merge' | 'replace' = 'merge'
+) {
+  return message.send<'IMPORT_WORDS'>({
+    type: 'IMPORT_WORDS',
+    payload: { area, words, mode }
+  })
+}
+
 export async function deleteWords(
   area: DBArea,
   dates?: number[]

@@ -122,6 +122,19 @@ export type MessageConfig = MessageConfigType<{
     }
   }
 
+  IMPORT_WORDS: {
+    payload: {
+      area: DBArea
+      words: Word[]
+      mode?: 'merge' | 'replace'
+    }
+    response: {
+      added: number
+      skipped: number
+      total: number
+    }
+  }
+
   WORD_SAVED: {}
 
   DELETE_WORDS: {

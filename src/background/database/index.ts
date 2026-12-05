@@ -1,7 +1,9 @@
 export { isInNotebook, getWordsByText, getWords } from './read'
+import { Message, MessageResponse } from '@/typings/message'
 import {
   saveWord as _saveWord,
   saveWords as _saveWords,
+  importWords as _importWords,
   deleteWords as _deleteWords
 } from './write'
 import { syncServiceUpload } from '../sync-manager'
@@ -26,6 +28,19 @@ export const saveWords: typeof _saveWords = options => {
     })
   }
   return _saveWords(options)
+}
+
+export const importWords = async (
+  options: Message<'IMPORT_WORDS'>['payload']
+): Promise<MessageResponse<'IMPORT_WORDS'>> => {
+  const { addedWords, ...summary } = await _importWords(options)
+  if (options.area === 'notebook' && addedWords.length > 0) {
+    syncServiceUpload({
+      action: 'ADD',
+      words: addedWords
+    })
+  }
+  return summary
 }
 
 export const deleteWords: typeof _deleteWords = options => {

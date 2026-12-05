@@ -25,8 +25,10 @@ export const locale = {
   },
 
   export: {
-    title: '导出文本',
+    title: '导出',
     all: '导出所有单词',
+    jsonAll: '导出全部为 JSON 备份',
+    jsonSelected: '导出选中为 JSON 备份',
     description: '编写生成模板，描述每条记录生成的样子：',
     explain: '如何配合 ANKI 等工具',
     gencontent: '代表的内容',
@@ -44,6 +46,17 @@ export const locale = {
       text: '转义 HTML'
     },
     selected: '导出选中单词'
+  },
+
+  import: {
+    title: '导入',
+    successTitle: '导入完成',
+    errorTitle: '导入失败',
+    errorParse: '文件解析失败，请选择有效的 Saladict JSON 备份文件。',
+    errorEmpty: '文件中没有可导入的记录。',
+    added: '新增 {{count}} 条',
+    skipped: '跳过已存在 {{count}} 条',
+    invalid: '忽略无效记录 {{count}} 条'
   },
 
   filterWord: {

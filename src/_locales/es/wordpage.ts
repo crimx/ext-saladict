@@ -29,6 +29,8 @@ export const locale: typeof _locale = {
   export: {
     title: 'Exportar',
     all: 'Exportar todo',
+    jsonAll: 'Exportar todo como copia JSON',
+    jsonSelected: 'Exportar seleccionado como copia JSON',
     description: 'Exportar a un archivo de texto',
     explain: 'Cómo exportar a ANKI y otras herramientas',
     gencontent: 'Generar contenido',
@@ -46,6 +48,18 @@ export const locale: typeof _locale = {
       text: 'Escape HTML'
     },
     selected: 'Exportar seleccionado'
+  },
+
+  import: {
+    title: 'Importar',
+    successTitle: 'Importación completada',
+    errorTitle: 'Error al importar',
+    errorParse:
+      'No se pudo analizar el archivo. Seleccione un archivo de copia de seguridad JSON válido de Saladict.',
+    errorEmpty: 'No se encontraron registros válidos para importar.',
+    added: 'Añadidos: {{count}}',
+    skipped: 'Omitidos (ya existentes): {{count}}',
+    invalid: 'Registros no válidos ignorados: {{count}}'
   },
 
   filterWord: {
