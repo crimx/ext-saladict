@@ -17,7 +17,7 @@ const svgToMiniDataURI = require('mini-svg-data-uri')
 const isAnalyze = argv.analyze || argv.analyse
 const isProdBuild = argv.mode === 'production'
 
-function createMains(manifestVersion) {
+function createMains(manifestVersion, browsers) {
   const mains = {
     content: {
       entry: 'content',
@@ -107,6 +107,10 @@ function createMains(manifestVersion) {
     }
   }
 
+  if (browsers && browsers.includes('edge')) {
+    mains['side-panel'] = { entry: 'side-panel' }
+  }
+
   return mains
 }
 
@@ -120,7 +124,7 @@ module.exports = function createNeutrinoConfig({
   return {
     options: {
       ...(output ? { output } : {}),
-      mains: createMains(manifestVersion)
+      mains: createMains(manifestVersion, browsers)
     },
     use: [
       react({

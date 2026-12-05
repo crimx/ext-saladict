@@ -9,6 +9,7 @@ import { BackgroundServer } from './server'
 import { initBadge } from './badge'
 import { setupRequestGAListener } from '@/_helpers/analytics'
 import { initBackgroundState } from './state'
+import { initNativeSidePanel } from './native-side-panel'
 
 // init first to recevice self messaging
 message.self.initServer()
@@ -17,6 +18,7 @@ startSyncServiceInterval()
 
 ContextMenus.init()
 BackgroundServer.init()
+initNativeSidePanel()
 
 setupRequestGAListener()
 

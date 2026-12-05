@@ -150,7 +150,8 @@ export const locale = {
         popup_panel: '显示查词面板',
         popup_fav: '添加选词到生词本',
         popup_options: '打开 Saladict 设置',
-        popup_standalone: '打开快捷查词独立窗口'
+        popup_standalone: '打开快捷查词独立窗口',
+        popup_sidebar: '打开浏览器侧边栏'
       },
       openQsStandalone: '打开独立窗口设置',
       pdfStandalone: {

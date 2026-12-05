@@ -8,22 +8,19 @@ import React, {
 import classNames from 'classnames'
 import QRCode from 'qrcode.react'
 import CSSTransition from 'react-transition-group/CSSTransition'
-import { AppConfig } from '@/app-config'
-import { updateConfig, addConfigListener } from '@/_helpers/config-manager'
+import { updateConfig } from '@/_helpers/config-manager'
+import { isNativeSidePanelPage } from '@/_helpers/saladict'
 import { trySendMessageToTab } from '@/_helpers/message-tab'
 import { useTranslate } from '@/_helpers/i18n'
 import { isDarkMode } from '@/_helpers/dark-mode'
 import { useSelector } from '@/content/redux'
 import { DictPanelStandaloneContainer } from '@/content/components/DictPanel/DictPanelStandalone.container'
 
-interface PopupProps {
-  config: AppConfig
-}
-
-export const Popup: FC<PopupProps> = props => {
+export const Popup: FC = () => {
   const { t } = useTranslate('popup')
+  const isSidePanel = isNativeSidePanelPage()
 
-  const [config, setConfig] = useState(props.config)
+  const config = useSelector(state => state.config)
   const darkMode = useSelector(state => isDarkMode(state.config.darkMode))
 
   /** URL box with QR code */
@@ -48,58 +45,94 @@ export const Popup: FC<PopupProps> = props => {
   const [isShowPageNoResponse, setShowPageNoResponse] = useState(false)
 
   useLayoutEffect(() => {
-    document.body.style.width =
-      (config.baWidth >= 0 ? config.baWidth : config.panelWidth) + 'px'
-  }, [config])
+    if (!isSidePanel) {
+      document.body.style.width =
+        (config.baWidth >= 0 ? config.baWidth : config.panelWidth) + 'px'
+    }
+  }, [config, isSidePanel])
 
   useEffect(() => {
-    expandDictPanel()
+    if (!isSidePanel) {
+      expandDictPanel()
+    }
+  }, [expandDictPanel, isSidePanel])
 
-    addConfigListener(({ newConfig }) => {
-      setConfig(newConfig)
-    })
+  useEffect(() => {
+    let requestId = 0
 
-    browser.tabs
-      .query({ active: true, currentWindow: true })
-      .then(async tabs => {
-        if (tabs.length > 0 && tabs[0].id != null) {
-          const [tempOff, isPinned] = await Promise.all([
-            trySendMessageToTab<'TEMP_DISABLED_STATE'>(tabs[0].id, {
-              type: 'TEMP_DISABLED_STATE',
-              payload: { op: 'get' }
-            }),
-            trySendMessageToTab<'QUERY_PIN_STATE', boolean>(tabs[0].id, {
-              type: 'QUERY_PIN_STATE'
-            })
-          ])
-
-          if (typeof tempOff === 'boolean') {
-            setTempOff(tempOff)
-          }
-
-          if (typeof isPinned === 'boolean') {
-            setInsCapMode(isPinned ? 'pinMode' : 'mode')
-          }
+    async function syncTabControls() {
+      const request = ++requestId
+      try {
+        const [tab] = await browser.tabs.query({
+          active: true,
+          currentWindow: true
+        })
+        const tabId = tab && tab.id
+        if (tabId == null) {
+          return
         }
-      })
-      .catch(err =>
+
+        const [tempOff, isPinned] = await Promise.all([
+          trySendMessageToTab<'TEMP_DISABLED_STATE'>(tabId, {
+            type: 'TEMP_DISABLED_STATE',
+            payload: { op: 'get' }
+          }),
+          trySendMessageToTab<'QUERY_PIN_STATE', boolean>(tabId, {
+            type: 'QUERY_PIN_STATE'
+          })
+        ])
+
+        if (request === requestId) {
+          setTempOff(tempOff === true)
+          setInsCapMode(isPinned ? 'pinMode' : 'mode')
+          setShowPageNoResponse(false)
+        }
+      } catch (err) {
         console.warn('Error when initializing popup tab state', err)
-      )
-  }, [])
+      }
+    }
+
+    function onTabUpdated(
+      _tabId: number,
+      changeInfo: { status?: string },
+      tab: browser.tabs.Tab
+    ) {
+      if (tab.active && changeInfo.status === 'complete') {
+        syncTabControls()
+      }
+    }
+
+    syncTabControls()
+    if (isSidePanel) {
+      browser.tabs.onActivated.addListener(syncTabControls)
+      browser.tabs.onUpdated.addListener(onTabUpdated)
+    }
+
+    return () => {
+      requestId++
+      if (isSidePanel) {
+        browser.tabs.onActivated.removeListener(syncTabControls)
+        browser.tabs.onUpdated.removeListener(onTabUpdated)
+      }
+    }
+  }, [isSidePanel])
 
   return (
     <div
-      className={classNames('popup-root', { 'dark-mode': darkMode })}
-      style={{ height: config.baHeight }}
+      className={classNames('popup-root', {
+        'dark-mode': darkMode,
+        'popup-root--side-panel': isSidePanel
+      })}
+      style={isSidePanel ? undefined : { height: config.baHeight }}
     >
       <DictPanelStandaloneContainer
         width="100vw"
-        height={dictPanelHeight + 'px'}
+        height={isSidePanel ? '100%' : dictPanelHeight + 'px'}
       />
       <div
         className="switch-container"
-        onMouseEnter={shrinkDictPanel}
-        onMouseLeave={expandDictPanel}
+        onMouseEnter={isSidePanel ? undefined : shrinkDictPanel}
+        onMouseLeave={isSidePanel ? undefined : expandDictPanel}
       >
         <div className="active-switch">
           <span className="switch-title">{t('app_temp_active_title')}</span>
@@ -109,7 +142,7 @@ export const Popup: FC<PopupProps> = props => {
             className="btn-switch"
             checked={isTempOff}
             onChange={toggleTempOff}
-            onFocus={shrinkDictPanel}
+            onFocus={isSidePanel ? undefined : shrinkDictPanel}
           />
           <label htmlFor="opt-temp-active"></label>
         </div>
@@ -124,7 +157,7 @@ export const Popup: FC<PopupProps> = props => {
             className="btn-switch"
             checked={config[insCapMode].instant.enable}
             onChange={toggleInsCap}
-            onFocus={shrinkDictPanel}
+            onFocus={isSidePanel ? undefined : shrinkDictPanel}
           />
           <label htmlFor="opt-instant-capture"></label>
         </div>
@@ -150,7 +183,7 @@ export const Popup: FC<PopupProps> = props => {
             className="btn-switch"
             checked={config.active}
             onChange={toggleAppActive}
-            onFocus={shrinkDictPanel}
+            onFocus={isSidePanel ? undefined : shrinkDictPanel}
           />
           <label htmlFor="opt-active"></label>
         </div>

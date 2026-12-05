@@ -1,6 +1,7 @@
 import React, { FC } from 'react'
 import { Switch, Select, Slider } from 'antd'
 import { useTranslate } from '@/_helpers/i18n'
+import { getNativeSidePanelApi } from '@/_helpers/native-side-panel'
 import { useSelector } from '@/content/redux'
 import { getConfigPath } from '@/options/helpers/path-joiner'
 import {
@@ -34,6 +35,11 @@ export const Popup: FC = () => {
               <Select.Option value="popup_standalone">
                 {t('config.opt.baOpen.popup_standalone')}
               </Select.Option>
+              {getNativeSidePanelApi() && (
+                <Select.Option value="popup_sidebar">
+                  {t('config.opt.baOpen.popup_sidebar')}
+                </Select.Option>
+              )}
               {menusIds.map(id => (
                 <Select.Option key={id} value={id}>
                   {t(`menus:${id}`)}

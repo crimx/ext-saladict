@@ -1,5 +1,9 @@
 {
   "manifest_version": 3,
+  "permissions": ["sidePanel"],
+  "side_panel": {
+    "default_path": "side-panel.html"
+  },
   "options_ui": {
     "chrome_style": false
   },
