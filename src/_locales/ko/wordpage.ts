@@ -29,6 +29,8 @@ export const locale: typeof _locale = {
   export: {
     title: '내보내기',
     all: '전체 내보내기',
+    jsonAll: '전체 JSON 백업으로 내보내기',
+    jsonSelected: '선택 항목 JSON 백업으로 내보내기',
     description: '각 레코드의 구성 방식: ',
     explain: 'ANKI 등 다른 도구로 내보내는 방법',
     gencontent: '생성된 내용',
@@ -46,6 +48,18 @@ export const locale: typeof _locale = {
       text: 'HTML 이스케이프'
     },
     selected: '선택 항목 내보내기'
+  },
+
+  import: {
+    title: '가져오기',
+    successTitle: '가져오기 완료',
+    errorTitle: '가져오기 실패',
+    errorParse:
+      '파일을 구문 분석하지 못했습니다. 유효한 Saladict JSON 백업 파일을 선택하세요.',
+    errorEmpty: '가져올 유효한 레코드가 없습니다.',
+    added: '추가됨: {{count}}개',
+    skipped: '건너뜀(이미 존재): {{count}}개',
+    invalid: '무시된 잘못된 레코드: {{count}}개'
   },
 
   filterWord: {

@@ -29,6 +29,8 @@ export const locale: typeof _locale = {
   export: {
     title: 'निर्यात',
     all: 'सबै निर्यात गर्नुहोस्',
+    jsonAll: 'सबै JSON ब्याकअपको रूपमा निर्यात गर्नुहोस्',
+    jsonSelected: 'चयन गरिएको JSON ब्याकअपको रूपमा निर्यात गर्नुहोस्',
     description: 'हरेक रेकर्डको आकार बताउनुहोस्:',
     explain: 'एन्की र अन्य उपकरणमा कसरी निर्यात गर्ने',
     gencontent: 'निर्मित सामग्री',
@@ -46,6 +48,18 @@ export const locale: typeof _locale = {
       text: 'HTML ऐस्केप गर्नुहोस्'
     },
     selected: 'चयन गरिएको निर्यात गर्नुहोस्'
+  },
+
+  import: {
+    title: 'आयात',
+    successTitle: 'आयात पूरा भयो',
+    errorTitle: 'आयात असफल भयो',
+    errorParse:
+      'फाइल पार्स गर्न सकिएन। कृपया मान्य Saladict JSON ब्याकअप फाइल छान्नुहोस्।',
+    errorEmpty: 'आयात गर्नका लागि कुनै मान्य रेकर्ड भेटिएन।',
+    added: 'थपियो: {{count}}',
+    skipped: 'छोडियो (पहिले नै अवस्थित): {{count}}',
+    invalid: 'अमान्य रेकर्ड बेवास्ता गरियो: {{count}}'
   },
 
   filterWord: {

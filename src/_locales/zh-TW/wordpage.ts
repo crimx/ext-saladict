@@ -27,8 +27,10 @@ export const locale: typeof _locale = {
   },
 
   export: {
-    title: '匯出文字',
+    title: '匯出',
     all: '匯出所有單字',
+    jsonAll: '匯出全部為 JSON 備份',
+    jsonSelected: '匯出選取為 JSON 備份',
     description: '編寫產生的範本，描述每條記錄產生的樣子：',
     explain: '如何配合 ANKI 等工具',
     gencontent: '代表的內容',
@@ -46,6 +48,17 @@ export const locale: typeof _locale = {
       text: '轉義 HTML'
     },
     selected: '輸出選中單字'
+  },
+
+  import: {
+    title: '匯入',
+    successTitle: '匯入完成',
+    errorTitle: '匯入失敗',
+    errorParse: '檔案解析失敗，請選擇有效的 Saladict JSON 備份檔案。',
+    errorEmpty: '檔案中沒有可匯入的紀錄。',
+    added: '新增 {{count}} 筆',
+    skipped: '略過已存在 {{count}} 筆',
+    invalid: '忽略無效紀錄 {{count}} 筆'
   },
 
   filterWord: {

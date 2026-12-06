@@ -14,6 +14,7 @@ import {
 import {
   isInNotebook,
   saveWord,
+  importWords,
   deleteWords,
   getWordsByText,
   getWords
@@ -146,6 +147,13 @@ export class BackgroundServer {
         case 'SAVE_WORD':
           return saveWord(msg.payload).then(response => {
             this.notifyWordSaved()
+            return response
+          })
+        case 'IMPORT_WORDS':
+          return importWords(msg.payload).then(response => {
+            if (response.added > 0 || msg.payload.mode === 'replace') {
+              this.notifyWordSaved()
+            }
             return response
           })
         case 'DELETE_WORDS':

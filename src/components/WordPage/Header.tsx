@@ -12,6 +12,8 @@ export interface WordPageProps {
   totalCount: number
   selectedCount: number
   onSearchTextChanged: (text: string) => void
+  onImport: () => void
+  importLoading?: boolean
   onExport: MenuProps['onClick']
   onDelete: (key: string) => void
 }
@@ -46,9 +48,23 @@ export const Header: FC<WordPageProps> = props => {
           onChange={e => props.onSearchTextChanged(e.currentTarget.value)}
           value={props.searchText}
         />
+        <Button
+          style={{ marginLeft: 8 }}
+          loading={props.importLoading}
+          onClick={props.onImport}
+        >
+          {t('import.title')}
+        </Button>
         <Dropdown
           overlay={
             <Menu onClick={props.onExport}>
+              {props.selectedCount > 0 && (
+                <Menu.Item key="json-selected">
+                  {t('export.jsonSelected')}
+                </Menu.Item>
+              )}
+              <Menu.Item key="json-all">{t('export.jsonAll')}</Menu.Item>
+              <Menu.Divider />
               {props.selectedCount > 0 && (
                 <Menu.Item key="selected">{t('export.selected')}</Menu.Item>
               )}

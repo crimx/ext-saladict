@@ -42,6 +42,59 @@ export async function replaceWords({
   })
 }
 
+export async function importWords({
+  area,
+  words,
+  mode = 'merge'
+}: {
+  area: DBArea
+  words: Word[]
+  mode?: 'merge' | 'replace'
+}): Promise<{
+  added: number
+  skipped: number
+  total: number
+  addedWords: Word[]
+}> {
+  const db = await getDB()
+  return db.transaction('rw', db[area], async () => {
+    if (mode === 'replace') {
+      await db[area].clear()
+      if (words.length > 0) {
+        await db[area].bulkPut(words)
+      }
+      return {
+        added: words.length,
+        skipped: 0,
+        total: words.length,
+        addedWords: words
+      }
+    }
+
+    const existingKeys = await db[area].toCollection().primaryKeys()
+    const existingDates = new Set<number>(existingKeys as number[])
+    const addedWords: Word[] = []
+
+    for (const word of words) {
+      if (!existingDates.has(word.date)) {
+        existingDates.add(word.date)
+        addedWords.push(word)
+      }
+    }
+
+    if (addedWords.length > 0) {
+      await db[area].bulkPut(addedWords)
+    }
+
+    return {
+      added: addedWords.length,
+      skipped: words.length - addedWords.length,
+      total: words.length,
+      addedWords
+    }
+  })
+}
+
 export async function deleteWords({
   area,
   dates

@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [7.22.13](https://github.com/crimx/ext-saladict/compare/v7.22.12...v7.22.13) (2026-12-06)
+
+
+### Bug Fixes
+
+* **import-export:** add JSON import/export functionality ([0abe676](https://github.com/crimx/ext-saladict/commit/0abe676ac839a612f1bd88ed2f23a951217786bd))
+
 ### [7.22.12](https://github.com/crimx/ext-saladict/compare/v7.22.11...v7.22.12) (2026-11-06)
 
 

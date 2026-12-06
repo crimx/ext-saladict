@@ -65,6 +65,7 @@ jest.mock('@/background/windows-manager', () => ({
 jest.mock('@/background/database', () => ({
   isInNotebook: jest.fn(),
   saveWord: jest.fn(),
+  importWords: jest.fn(),
   deleteWords: jest.fn(),
   getWordsByText: jest.fn(),
   getWords: jest.fn()
