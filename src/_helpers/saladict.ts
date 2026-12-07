@@ -7,6 +7,9 @@ export const isOptionsPage = () => !!window.__SALADICT_OPTIONS_PAGE__
 
 export const isPopupPage = () => !!window.__SALADICT_POPUP_PAGE__
 
+export const isNativeSidePanelPage = () =>
+  isPopupPage() && window.location.pathname === '/side-panel.html'
+
 export const isPDFPage = () => !!window.__SALADICT_PDF_PAGE__
 
 export const isQuickSearchPage = () => !!window.__SALADICT_QUICK_SEARCH_PAGE__

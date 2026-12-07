@@ -292,6 +292,7 @@ function _getDefaultConfig() {
      * 'popup_fav' - add selection to notebook
      * 'popup_options' - opten options
      * 'popup_standalone' - open standalone panel
+     * 'popup_sidebar' - open the browser's native side panel
      * others are same as context menus
      */
     baOpen: 'popup_panel',

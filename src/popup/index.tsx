@@ -3,9 +3,9 @@ import '@/selection'
 
 import React, { FC } from 'react'
 import ReactDOM from 'react-dom'
-import { AppConfig } from '@/app-config'
 import { getConfig } from '@/_helpers/config-manager'
 import { message, openUrl } from '@/_helpers/browser-api'
+import { isNativeSidePanelPage } from '@/_helpers/saladict'
 import { saveWord, Word } from '@/_helpers/record-manager'
 import { translateCtxs, genCtxText } from '@/_helpers/translateCtx'
 import { Message } from '@/typings/message'
@@ -30,14 +30,20 @@ const Title: FC = () => {
 }
 
 getConfig().then(config => {
+  if (isNativeSidePanelPage()) {
+    return showPanel()
+  }
+
+  // Fall back to the popup if a synced sidebar preference reaches this entry.
+  const open = config.baOpen === 'popup_sidebar' ? 'popup_panel' : config.baOpen
   document.body.style.width =
-    config.baOpen === 'popup_panel'
+    open === 'popup_panel'
       ? (config.baWidth >= 0 ? config.baWidth : config.panelWidth) + 'px'
       : '450px'
 
-  switch (config.baOpen) {
+  switch (open) {
     case 'popup_panel':
-      showPanel(config)
+      showPanel()
       break
     case 'popup_fav':
       addNotebook()
@@ -49,19 +55,19 @@ getConfig().then(config => {
       message.send({ type: 'OPEN_QS_PANEL' }).finally(() => window.close())
       break
     default:
-      sendContextMenusClick(config.baOpen).finally(() => window.close())
+      sendContextMenusClick(open).finally(() => window.close())
       break
   }
 })
 
-async function showPanel(config: AppConfig) {
+async function showPanel() {
   const store = await createStore()
 
   ReactDOM.render(
     <I18nContextProvider>
       <Title />
       <ProviderRedux store={store}>
-        <Popup config={config} />
+        <Popup />
       </ProviderRedux>
     </I18nContextProvider>,
     document.getElementById('root')

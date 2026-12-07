@@ -33,6 +33,36 @@ body {
   font-size: 14px;
 }
 
+.popup-root--side-panel {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100vh;
+
+  .dictPanel-FloatBox-Container {
+    position: relative;
+    min-height: 0;
+  }
+
+  .saladict-theme {
+    height: 100%;
+  }
+
+  .switch-container {
+    max-height: 40vh;
+    overflow-y: auto;
+  }
+
+  .active-switch {
+    min-height: 42px;
+    height: auto;
+    padding: 0 12px;
+  }
+
+  .switch-title {
+    padding: 6px;
+  }
+}
+
 .qrcode-panel {
   position: fixed;
   z-index: $global-zindex-dictpanel;

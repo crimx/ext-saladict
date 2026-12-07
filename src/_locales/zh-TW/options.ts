@@ -153,7 +153,8 @@ export const locale: typeof _locale = {
         popup_panel: '開啟字典介面',
         popup_fav: '新增選詞到生字本',
         popup_options: '進入 Saladict 設定',
-        popup_standalone: '開啟快捷查詞獨立視窗'
+        popup_standalone: '開啟快捷查詞獨立視窗',
+        popup_sidebar: '開啟瀏覽器側邊欄'
       },
       openQsStandalone: '獨立視窗設定',
       pdfStandalone: {
