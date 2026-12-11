@@ -4,6 +4,7 @@ import { ConfigProvider as AntdConfigProvider } from 'antd'
 import zh_CN from 'antd/lib/locale-provider/zh_CN'
 import zh_TW from 'antd/lib/locale-provider/zh_TW'
 import en_US from 'antd/lib/locale-provider/en_US'
+import ar_EG from 'antd/lib/locale-provider/ar_EG'
 import { useSelector } from '@/content/redux'
 import { reportPageView } from '@/_helpers/analytics'
 import { isDarkMode } from '@/_helpers/dark-mode'
@@ -14,6 +15,8 @@ const antdLocales = (saladictLocale: string) => {
       return zh_CN
     case 'zh-TW':
       return zh_TW
+    case 'ar':
+      return ar_EG
     default:
       return en_US
   }

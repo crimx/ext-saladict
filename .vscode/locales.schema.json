@@ -21,9 +21,10 @@
         "en": { "type": "string" },
         "zh-CN": { "type": "string" },
         "zh-TW": { "type": "string" },
-        "ko": { "type": "string" }
+        "ko": { "type": "string" },
+        "ar": { "type": "string" }
       },
-      "required": ["en", "zh-CN", "zh-TW", "ko"],
+      "required": ["en", "zh-CN", "zh-TW", "ko", "ar"],
       "additionalProperties": false
     },
     "locales": {

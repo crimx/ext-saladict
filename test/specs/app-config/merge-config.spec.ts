@@ -10,6 +10,13 @@ describe('mergeConfig', () => {
     expect(mergeConfig(oldConfig).langCode).toBe('ko')
   })
 
+  it('preserves Arabic as the configured locale', () => {
+    const oldConfig = getDefaultConfig() as AppConfigMutable
+    oldConfig.langCode = 'ar'
+
+    expect(mergeConfig(oldConfig).langCode).toBe('ar')
+  })
+
   it('migrates normal selection auto-hide without changing existing behavior', () => {
     const legacyConfig = getDefaultConfig() as AppConfigMutable
     delete (legacyConfig.mode as any).autoHide
