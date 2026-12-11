@@ -5,7 +5,7 @@ import { getAllContextMenus } from './context-menus'
 import { MtaAutoUnfold as _MtaAutoUnfold } from './profiles'
 import { getDefaultDictAuths } from './auth'
 
-export type LangCode = 'zh-CN' | 'zh-TW' | 'ko' | 'en'
+export type LangCode = 'zh-CN' | 'zh-TW' | 'ko' | 'ar' | 'en'
 
 export function resolveLangCode(langUI = ''): LangCode {
   if (langUI === 'zh-TW' || langUI === 'zh-HK') {
@@ -16,6 +16,9 @@ export function resolveLangCode(langUI = ''): LangCode {
   }
   if (langUI === 'ko' || langUI.startsWith('ko-')) {
     return 'ko'
+  }
+  if (langUI === 'ar' || langUI.startsWith('ar-')) {
+    return 'ar'
   }
   return 'en'
 }

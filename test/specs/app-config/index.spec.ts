@@ -9,7 +9,10 @@ describe('resolveLangCode', () => {
     ['zh-TW', 'zh-TW'],
     ['zh-HK', 'zh-TW'],
     ['ko', 'ko'],
-    ['ko-KR', 'ko']
+    ['ko-KR', 'ko'],
+    ['ar', 'ar'],
+    ['ar-EG', 'ar'],
+    ['ar-SA', 'ar']
   ])('maps %s to %s', (browserLocale, expected) => {
     expect(resolveLangCode(browserLocale)).toBe(expected)
   })

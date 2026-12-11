@@ -3,44 +3,51 @@
     "en": "Youdao Dictionary",
     "zh-CN": "有道词典",
     "zh-TW": "有道詞典",
-    "ko": "유다오 사전"
+    "ko": "유다오 사전",
+    "ar": "قاموس Youdao"
   },
   "options": {
     "basic": {
       "en": "Show basic meaning",
       "zh-CN": "显示简单释义",
       "zh-TW": "顯示簡單解釋",
-      "ko": "기본 뜻 표시"
+      "ko": "기본 뜻 표시",
+      "ar": "عرض المعنى الأساسي"
     },
     "collins": {
       "en": "Show Collins result",
       "zh-CN": "显示柯林斯双解",
       "zh-TW": "顯示柯林斯雙解",
-      "ko": "콜린스 이중언어 풀이 표시"
+      "ko": "콜린스 이중언어 풀이 표시",
+      "ar": "عرض شرح Collins ثنائي اللغة"
     },
     "discrimination": {
       "en": "Show discrimination",
       "zh-CN": "显示词语辨析",
       "zh-TW": "顯示詞語辨析",
-      "ko": "유의어 비교 표시"
+      "ko": "유의어 비교 표시",
+      "ar": "عرض الفروق بين الكلمات"
     },
     "sentence": {
       "en": "Show sentences",
       "zh-CN": "显示权威例句",
       "zh-TW": "顯示權威例句",
-      "ko": "권위 있는 예문 표시"
+      "ko": "권위 있는 예문 표시",
+      "ar": "عرض أمثلة الجمل الموثوقة"
     },
     "translation": {
       "en": "Show translation",
       "zh-CN": "显示有道翻译",
       "zh-TW": "顯示有道翻譯",
-      "ko": "유다오 번역 표시"
+      "ko": "유다오 번역 표시",
+      "ar": "عرض ترجمة Youdao"
     },
     "related": {
       "en": "Show related results",
       "zh-CN": "失败时显示备选",
       "zh-TW": "失敗時顯示備選",
-      "ko": "실패 시 대체 결과 표시"
+      "ko": "실패 시 대체 결과 표시",
+      "ar": "عرض نتائج بديلة"
     }
   }
 }

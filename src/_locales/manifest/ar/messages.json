@@ -1,0 +1,59 @@
+{
+  "extension_name": {
+    "description": "Extension name",
+    "message": "Saladict - قاموس منبثق"
+  },
+  "extension_short_name": {
+    "description": "Extension short name",
+    "message": "Saladict"
+  },
+  "extension_description": {
+    "description": "Description of extension",
+    "message": "ابحث عن النص المحدد وترجمه باستخدام قواميس متعددة، وأوضاع تحديد مرنة، ودفتر الكلمات، والبحث في ملفات PDF."
+  },
+  "command_toggle_active": {
+    "message": "تفعيل الترجمة داخل الصفحة أو تعطيلها"
+  },
+  "command_toggle_instant": {
+    "message": "تفعيل الالتقاط الفوري أو تعطيله"
+  },
+  "command_open_quick_search": {
+    "message": "فتح لوحة القاموس المستقلة أو تنشيطها"
+  },
+  "command_open_pdf": {
+    "message": "فتح ملف PDF الحالي في Saladict"
+  },
+  "command_search_clipboard": {
+    "message": "البحث عن محتوى الحافظة في اللوحة المستقلة"
+  },
+  "command_next_history": {
+    "message": "سجل البحث التالي"
+  },
+  "command_prev_history": {
+    "message": "سجل البحث السابق"
+  },
+  "command_next_profile": {
+    "message": "ملف الإعدادات التالي"
+  },
+  "command_prev_profile": {
+    "message": "ملف الإعدادات السابق"
+  },
+  "command_profile_1": {
+    "message": "ملف الإعدادات الأول"
+  },
+  "command_profile_2": {
+    "message": "ملف الإعدادات الثاني"
+  },
+  "command_profile_3": {
+    "message": "ملف الإعدادات الثالث"
+  },
+  "command_profile_4": {
+    "message": "ملف الإعدادات الرابع"
+  },
+  "command_profile_5": {
+    "message": "ملف الإعدادات الخامس"
+  },
+  "command_add_notebook": {
+    "message": "إضافة إلى دفتر الكلمات"
+  }
+}
